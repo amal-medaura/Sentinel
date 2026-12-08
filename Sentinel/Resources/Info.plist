@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>Sentinel</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_http._tcp</string>
+        <string>_https._tcp</string>
+        <string>_rtsp._tcp</string>
+        <string>_airplay._tcp</string>
+        <string>_googlecast._tcp</string>
+        <string>_ipp._tcp</string>
+    </array>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Sentinel discovers devices advertised on a local network you are authorized to inspect.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Sentinel uses the camera for guided optical and light anomaly inspection. Frames are processed on-device.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Sentinel scans visible Bluetooth Low Energy advertisements for nearby device inspection.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Sentinel optionally analyzes ambient sound locally and does not store raw audio by default.</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>Sentinel uses Face ID to protect your local evidence vault.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Sentinel saves evidence only when you explicitly request it.</string>
+    <key>UIApplicationSupportsIndirectInputEvents</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict/>
+</dict>
+</plist>

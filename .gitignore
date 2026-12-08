@@ -1,0 +1,24 @@
+# Xcode user state and build products
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# Signing and private material
+*.p12
+*.mobileprovision
+*.cer
+*.key
+*.pem
+
+# Local evidence and environment files
+.env
+.env.*
+EvidenceVault-v1/
+*.sentinel
+
+# macOS
+.DS_Store

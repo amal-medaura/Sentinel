@@ -1,0 +1,21 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Emergency Exit" : {
+      "comment" : "Stops active scanning resources and locks sensitive content."
+    },
+    "Start Smart Scan" : {
+      "comment" : "Begins a coordinated privacy inspection."
+    },
+    "No concerning findings observed" : {
+      "comment" : "Assessment category; never a guarantee of safety."
+    },
+    "Further inspection recommended" : {
+      "comment" : "Assessment category indicating an observation needs follow-up."
+    },
+    "Insufficient data" : {
+      "comment" : "Assessment category for incomplete inspection coverage."
+    }
+  },
+  "version" : "1.0"
+}
