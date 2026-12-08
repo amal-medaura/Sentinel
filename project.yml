@@ -30,7 +30,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: org.sentinelprivacy.app
         PRODUCT_NAME: Sentinel
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: Sentinel/Resources/Info.plist
+        INFOPLIST_FILE: Config/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Sentinel
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: Sentinel discovers devices advertised on a local network you are authorized to inspect.
