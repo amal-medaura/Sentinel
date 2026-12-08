@@ -3,7 +3,7 @@ import CoreBluetooth
 import Foundation
 import LocalAuthentication
 import Observation
-import UserNotifications
+@preconcurrency import UserNotifications
 
 enum PermissionKind: String, Codable, Sendable, CaseIterable, Identifiable {
     case localNetwork, camera, bluetooth, microphone, notifications, biometrics
@@ -34,11 +34,11 @@ actor SystemPermissionProvider: PermissionProviding {
     func status(for permission: PermissionKind) async -> PermissionStatus {
         switch permission {
         case .camera:
-            map(AVCaptureDevice.authorizationStatus(for: .video))
+            return map(AVCaptureDevice.authorizationStatus(for: .video))
         case .microphone:
-            map(AVCaptureDevice.authorizationStatus(for: .audio))
+            return map(AVCaptureDevice.authorizationStatus(for: .audio))
         case .bluetooth:
-            switch CBManager.authorization {
+            return switch CBManager.authorization {
             case .allowedAlways: .authorized
             case .denied: .denied
             case .restricted: .restricted
@@ -47,7 +47,7 @@ actor SystemPermissionProvider: PermissionProviding {
             }
         case .notifications:
             let value = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
-            switch value {
+            return switch value {
             case .authorized, .provisional, .ephemeral: .authorized
             case .denied: .denied
             case .notDetermined: .notDetermined
@@ -59,7 +59,7 @@ actor SystemPermissionProvider: PermissionProviding {
         case .localNetwork:
             // iOS intentionally exposes no read-only local-network permission status API.
             // A user-initiated Bonjour operation is the supported contextual prompt.
-            .notDetermined
+            return .notDetermined
         }
     }
 

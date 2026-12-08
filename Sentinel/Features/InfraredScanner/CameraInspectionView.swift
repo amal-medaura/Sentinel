@@ -9,7 +9,7 @@ enum CameraInspectionMode: Sendable { case infrared, lens }
 @Observable
 final class CameraInspectionModel: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     nonisolated(unsafe) let session = AVCaptureSession()
-    private nonisolated(unsafe) let sessionQueue = DispatchQueue(label: "org.sentinel.camera-session", qos: .userInitiated)
+    private nonisolated let sessionQueue = DispatchQueue(label: "org.sentinel.camera-session", qos: .userInitiated)
     private(set) var candidates: [CGRect] = []
     private(set) var isRunning = false
     private(set) var errorMessage: String?
