@@ -1,5 +1,6 @@
 import XCTest
 
+@MainActor
 final class SentinelUITests: XCTestCase {
     func testOnboardingCanReachDashboard() {
         let app = XCUIApplication()
@@ -10,9 +11,12 @@ final class SentinelUITests: XCTestCase {
             app.buttons["Skip introduction"].tap()
         }
 
-        XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 2))
-        XCTAssertTrue(app.buttons["Start Smart Scan"].exists)
-        XCTAssertTrue(app.buttons["Emergency Exit"].exists)
+        let homeExists = app.tabBars.buttons["Home"].waitForExistence(timeout: 2)
+        let smartScanExists = app.buttons["Start Smart Scan"].exists
+        let emergencyExitExists = app.buttons["Emergency Exit"].exists
+        XCTAssertTrue(homeExists)
+        XCTAssertTrue(smartScanExists)
+        XCTAssertTrue(emergencyExitExists)
     }
 
     func testScannerNavigation() {
@@ -22,8 +26,10 @@ final class SentinelUITests: XCTestCase {
             app.buttons["Skip introduction"].tap()
         }
         app.tabBars.buttons["Scan"].tap()
-        XCTAssertTrue(app.staticTexts["Network Scanner"].waitForExistence(timeout: 2))
+        let scannerExists = app.staticTexts["Network Scanner"].waitForExistence(timeout: 2)
+        XCTAssertTrue(scannerExists)
         app.staticTexts["Network Scanner"].tap()
-        XCTAssertTrue(app.navigationBars["Network Scanner"].exists)
+        let navigationExists = app.navigationBars["Network Scanner"].exists
+        XCTAssertTrue(navigationExists)
     }
 }
