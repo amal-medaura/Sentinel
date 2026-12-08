@@ -51,7 +51,7 @@ struct RiskAssessmentEngine: RiskAssessing {
 
     private func explanation(for category: RiskCategory, coverage: Double) -> String {
         let coverageText = "\(Int(coverage * 100))% of available inspection methods completed."
-        switch category {
+        return switch category {
         case .noConcerningFindings: "No concerning findings were observed. This does not prove the room is surveillance-free. \(coverageText)"
         case .furtherInspectionRecommended: "One observation warrants further inspection. \(coverageText)"
         case .multipleConcerningFindings: "Multiple observations warrant careful follow-up. \(coverageText)"
